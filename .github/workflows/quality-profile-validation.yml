@@ -1,4 +1,7 @@
-name: Validate Quality Profiles
+# Validate: Quality Profiles - validates radarr/sonarr quality-profile and cf-group JSON files.
+# Triggers: push to master or pull requests touching quality-profile/cf-group JSON files, or manual dispatch.
+name: "Validate: Quality Profiles"
+run-name: "${{ github.workflow }} · ${{ github.event_name }}"
 
 on:
   push:
@@ -9,10 +12,12 @@ on:
       - docs/json/radarr/quality-profiles/**
       - docs/json/radarr/quality-profile-groups/**
       - docs/json/radarr/cf-groups/**
+      - docs/json/radarr/quality-size/**
       - docs/json/sonarr/cf/*.json
       - docs/json/sonarr/quality-profiles/**
       - docs/json/sonarr/quality-profile-groups/**
       - docs/json/sonarr/cf-groups/**
+      - docs/json/sonarr/quality-size/**
       - scripts/validate-quality-profiles.py
   pull_request:
     paths:
@@ -21,11 +26,14 @@ on:
       - docs/json/radarr/quality-profiles/**
       - docs/json/radarr/quality-profile-groups/**
       - docs/json/radarr/cf-groups/**
+      - docs/json/radarr/quality-size/**
       - docs/json/sonarr/cf/*.json
       - docs/json/sonarr/quality-profiles/**
       - docs/json/sonarr/quality-profile-groups/**
       - docs/json/sonarr/cf-groups/**
+      - docs/json/sonarr/quality-size/**
       - scripts/validate-quality-profiles.py
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -37,6 +45,7 @@ permissions:
 jobs:
   validate-quality-profiles:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -45,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
 

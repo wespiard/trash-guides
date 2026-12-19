@@ -25,15 +25,6 @@
       }
     },
     {
-      "name": "FLORiX",
-      "implementation": "ReleaseGroupSpecification",
-      "negate": false,
-      "required": false,
-      "fields": {
-        "value": "^(FLORiX)$"
-      }
-    },
-    {
       "name": "MULTiPLEX",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
@@ -76,6 +67,15 @@
       "required": false,
       "fields": {
         "value": "(VECTOR)$"
+      }
+    },
+    {
+      "name": "toto",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(toto)$"
       }
     },
     {

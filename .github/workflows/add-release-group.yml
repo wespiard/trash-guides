@@ -1,5 +1,7 @@
-# Manually add a release group/title to a CF group-list and open a PR. Run from the Actions tab.
-name: Add Release Group
+# Maintain: Add Release Group - manually adds a release group/title to a CF group-list and opens a PR; run from the Actions tab.
+# Triggers: manual dispatch only.
+name: "Maintain: Add Release Group"
+run-name: "${{ github.workflow }} · ${{ github.event_name }}"
 
 on:
   workflow_dispatch:
@@ -47,9 +49,14 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   add-release-group:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -57,12 +64,14 @@ jobs:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
+          cache: pip
+          cache-dependency-path: .github/requirements-ci.txt
 
       - name: Install validator
-        run: pip install check-jsonschema
+        run: pip install -r .github/requirements-ci.txt
 
       - name: Add the group and prepare PR metadata
         id: edit
@@ -205,7 +214,7 @@ jobs:
 
       - name: Open pull request
         if: steps.edit.outputs.did_change == 'true'
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: ${{ steps.edit.outputs.branch }}
           title: ${{ steps.edit.outputs.title }}

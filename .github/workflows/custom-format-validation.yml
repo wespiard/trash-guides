@@ -1,4 +1,7 @@
-name: Validate Custom Format JSONs
+# Validate: Custom Formats - validates radarr/sonarr custom-format JSON files against their schemas and checks cross-file consistency.
+# Triggers: push to master or pull requests touching custom-format JSON/schema files, or manual dispatch.
+name: "Validate: Custom Formats"
+run-name: "${{ github.workflow }} · ${{ github.event_name }}"
 
 on:
   push:
@@ -24,6 +27,7 @@ on:
       - schemas/**/*.json
       - scripts/validate-source-specifications.py
       - tests/test_validate_source_specifications.py
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -35,6 +39,7 @@ permissions:
 jobs:
   validate-json:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -44,12 +49,14 @@ jobs:
           persist-credentials: false
 
       - name: Setup python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
+          cache: pip
+          cache-dependency-path: .github/requirements-ci.txt
 
       - name: Install check-jsonschema
-        run: pip install check-jsonschema
+        run: pip install -r .github/requirements-ci.txt
 
       - name: Validate Guide only Custom Formats
         run: check-jsonschema -v --schemafile schemas/guide-only-cf.schema.json docs/json/guide-only/*.json
@@ -80,11 +87,15 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: |
-          if [[ "$BASE_SHA" == "0000000000000000000000000000000000000000" ]]; then
+          if [[ -z "$BASE_SHA" ]]; then
+            echo "Manual dispatch; validating all Radarr Remux specifications."
+            mapfile -t changed_files < <(git ls-files 'docs/json/radarr/cf/*.json')
+          elif [[ "$BASE_SHA" == "0000000000000000000000000000000000000000" ]]; then
             echo "Initial branch push; skipping diff-based Remux check."
             exit 0
+          else
+            mapfile -t changed_files < <(
+              git diff --name-only --diff-filter=ACM "$BASE_SHA" "$HEAD_SHA" -- 'docs/json/radarr/cf/*.json'
+            )
           fi
-          mapfile -t changed_files < <(
-            git diff --name-only --diff-filter=ACM "$BASE_SHA" "$HEAD_SHA" -- 'docs/json/radarr/cf/*.json'
-          )
           python scripts/validate-source-specifications.py --remux-files "${changed_files[@]}"

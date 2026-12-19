@@ -1,4 +1,7 @@
-name: Update changelog
+# Maintain: Changelog - regenerates docs/updates.txt from recent conventional-commit messages and pushes the update.
+# Triggers: weekly schedule (Sunday 00:00 UTC), or manual dispatch.
+name: "Maintain: Changelog"
+run-name: "${{ github.workflow }} · ${{ github.event_name }}"
 
 on:
   schedule:
@@ -8,10 +11,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-changelog:
     if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       # PAT is required to push commits back to the repository.

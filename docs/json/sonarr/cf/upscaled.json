@@ -5,7 +5,7 @@
     "german": -35000,
     "german-anime": -35000
   },
-  "trash_regex": "https://regex101.com/r/xpT0Md/latest",
+  "trash_regex": "https://regex101.com/r/RBGJMo/1",
   "name": "Upscaled",
   "includeCustomFormatWhenRenaming": false,
   "specifications": [
@@ -24,7 +24,7 @@
       "negate": false,
       "required": false,
       "fields": {
-        "value": "\\b(AIUS)\\b"
+        "value": "\\b(AIU(P|S|PS))\\b"
       }
     },
     {
@@ -60,7 +60,7 @@
       "negate": false,
       "required": false,
       "fields": {
-        "value": "(?<=\\b\\d{3,4}p\\b).*\\b(AI[ ._-]?Enhanced?|UPS(UHD)?|Upscaled?([ ._-]?UHD)?|UpRez)\\b"
+        "value": "(?<=\\b\\d{3,4}p\\b).*\\b(AI[ ._-]?(Enhanced?|Remaster(ed)?)|UPS(UHD)?|Upscaled?([ ._-]?UHD)?|UpRez)\\b"
       }
     }
   ]

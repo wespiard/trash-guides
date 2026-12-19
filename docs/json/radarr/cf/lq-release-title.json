@@ -42,7 +42,7 @@
       "negate": false,
       "required": false,
       "fields": {
-        "value": "(?<=\\b[12]\\d{3}\\b.*?)(?<!\\b(web[ ._-]?(dl|rip)?).*?)\\b(EVO)\\b"
+        "value": "(?<!\\bweb[ ._-]?(dl|rip)?\\b.*)-(EVO)\\b"
       }
     },
     {
@@ -87,7 +87,7 @@
       "negate": false,
       "required": false,
       "fields": {
-        "value": "(?<=\\b[12]\\d{3}\\b.*?)(?<!\\b(web[ ._-]?(dl|rip)?).*?)\\b(PiRaTeS)\\b"
+        "value": "(?<!\\bweb[ ._-]?(dl|rip)?\\b.*)-(PiRaTeS)\\b"
       }
     },
     {
@@ -106,6 +106,15 @@
       "required": false,
       "fields": {
         "value": "\\b(READ(\\s|\\.)+NOTE)\\b"
+      }
+    },
+    {
+      "name": "SiCFoI + CM4v",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(?=.*\\b(CMv4)\\b).*\\b(SiCFoI)\\b"
       }
     },
     {

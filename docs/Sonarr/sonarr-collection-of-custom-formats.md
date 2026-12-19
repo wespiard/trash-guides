@@ -79,7 +79,8 @@ Special thanks to everyone who has helped in the creation and testing of these C
 | [CBC](#cbc)             | [BBC iPlayer](#ip)    |                                             |
 | [Crave](#crav)          | [ITVX](#itvx)         |                                             |
 | [Discovery+](#dscp)     | [MY5](#my5)           |                                             |
-| [OViD](#ovid)           | [NOW](#now)           |                                             |
+| [Fandango](#fah)        | [NOW](#now)           |                                             |
+| [OViD](#ovid)           |                       |                                             |
 | [Quibi](#qibi)          |                       |                                             |
 | [Star+](#strp)          |                       |                                             |
 | [YouTube Red](#red)     |                       |                                             |
@@ -152,7 +153,6 @@ Special thanks to everyone who has helped in the creation and testing of these C
 | [Not German or English](#not-german-or-english)                                                    |                          |
 | [Not German, Japanese or English](#not-german-japanese-or-english)                                 |                          |
 | [Not German, Japanese, Korean, Chinese or English](#not-german-japanese-korean-chinese-or-english) |                          |
-| [Wrong Language](#wrong-language)                                                                  |                          |
 
 ---
 
@@ -1533,6 +1533,24 @@ Special thanks to everyone who has helped in the creation and testing of these C
 
 ---
 
+#### FAH
+
+<sub>Fandango</sub>
+
+??? question "Description - [Click to show/hide]"
+
+    {! include-markdown "../../includes/cf-descriptions/fah.md" !}
+
+??? example "JSON - [Click to show/hide]"
+
+    ```json
+    [[% filter indent(width=4) %]][[% include 'json/sonarr/cf/fah.json' %]][[% endfilter %]]
+    ```
+
+<sub><sup>[TOP](#index)</sup></sub>
+
+---
+
 #### OViD
 
 <sub>OViD</sub>
@@ -2897,22 +2915,6 @@ Special thanks to everyone who has helped in the creation and testing of these C
 
     ```json
     [[% filter indent(width=4) %]][[% include 'json/sonarr/cf/not-german-japanese-korean-chinese-or-english.json' %]][[% endfilter %]]
-    ```
-
-<sub><sup>[TOP](#index)</sup></sub>
-
----
-
-### Wrong Language
-
-??? question "Description - [Click to show/hide]"
-
-    {! include-markdown "../../includes/cf-descriptions/wrong-language.md" !}
-
-??? example "JSON - [Click to show/hide]"
-
-    ```json
-    [[% filter indent(width=4) %]][[% include 'json/sonarr/cf/wrong-language.json' %]][[% endfilter %]]
     ```
 
 <sub><sup>[TOP](#index)</sup></sub>

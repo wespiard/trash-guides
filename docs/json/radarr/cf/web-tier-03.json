@@ -28,21 +28,21 @@
       }
     },
     {
+      "name": "FIEND",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(FIEND)$"
+      }
+    },
+    {
       "name": "GNOMiSSiON",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
       "required": false,
       "fields": {
         "value": "^(GNOMiSSiON)$"
-      }
-    },
-    {
-      "name": "HHWEB",
-      "implementation": "ReleaseGroupSpecification",
-      "negate": false,
-      "required": false,
-      "fields": {
-        "value": "^(HHWEB)$"
       }
     },
     {

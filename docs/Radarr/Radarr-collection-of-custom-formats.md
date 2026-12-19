@@ -66,14 +66,15 @@ We've made 3 guides related to this.
 | [HBO](#hbo)                | [KOCOWA](#kcw)            |                          |
 | [HBO Max](#hmax)           | [LINE TV](#linetv)        |                          |
 | [Hulu](#hulu)              | [myTV SUPER](#mytvsuper)  |                          |
-| [iTunes](#it)              | [TVING](#tving)           |                          |
-| [Max](#max)                | [TVer](#tver)             |                          |
-| [Movies Anywhere](#ma)     | [U-NEXT](#u-next)         |                          |
-| [Netflix](#nf)             | [Viki](#viki)             |                          |
-| [Paramount+](#pmtp)        | [VIU](#viu)               |                          |
-| [Peacock TV](#pcok)        | [Wavve](#wavve)           |                          |
-| [ROKU](#roku)              | [WeTV](#wetv)             |                          |
-| [Stan](#stan)              | [Youku](#youku)           |                          |
+| [IMF](#imf)                | [TVING](#tving)           |                          |
+| [iTunes](#it)              | [TVer](#tver)             |                          |
+| [Max](#max)                | [U-NEXT](#u-next)         |                          |
+| [Movies Anywhere](#ma)     | [Viki](#viki)             |                          |
+| [Netflix](#nf)             | [VIU](#viu)               |                          |
+| [Paramount+](#pmtp)        | [Wavve](#wavve)           |                          |
+| [Peacock TV](#pcok)        | [WeTV](#wetv)             |                          |
+| [ROKU](#roku)              | [Youku](#youku)           |                          |
+| [Stan](#stan)              |                           |                          |
 |                            |                           |                          |
 
 | Streaming Services Misc | Streaming Services UK | Streaming Services Anime |
@@ -82,6 +83,7 @@ We've made 3 guides related to this.
 | [Canal+](#cnlp)         | [ITVX](#itvx)         | [VRV](#vrv)              |
 | [CBC](#cbc)             | [MY5](#my5)           |                          |
 | [Crave](#crav)          | [NOW](#now)           |                          |
+| [Fandango](#fah)        |                       |                          |
 | [OViD](#ovid)           |                       |                          |
 | [Star+](#strp)          |                       |                          |
 
@@ -136,7 +138,6 @@ We've made 3 guides related to this.
 | [Not German or English](#not-german-or-english)                                                    |                          |
 | [Not German, Japanese or English](#not-german-japanese-or-english)                                 |                          |
 | [Not German, Japanese, Korean, Chinese or English](#not-german-japanese-korean-chinese-or-english) |                          |
-| [Wrong Language](#wrong-language)                                                                  |                          |
 
 ---
 
@@ -867,6 +868,24 @@ We've made 3 guides related to this.
 
 ---
 
+#### IMF
+
+<sub>Interoperable Master Format</sub>
+
+??? question "Description - [Click to show/hide]"
+
+    {! include-markdown "../../includes/cf-descriptions/imf.md" !}
+
+??? example "JSON - [Click to show/hide]"
+
+    ```json
+    [[% filter indent(width=4) %]][[% include 'json/radarr/cf/imf.json' %]][[% endfilter %]]
+    ```
+
+<sub><sup>[TOP](#index)</sup></sub>
+
+---
+
 #### IT
 
 <sub>iTunes</sub>
@@ -1449,6 +1468,24 @@ We've made 3 guides related to this.
 
     ```json
     [[% filter indent(width=4) %]][[% include 'json/radarr/cf/crav.json' %]][[% endfilter %]]
+    ```
+
+<sub><sup>[TOP](#index)</sup></sub>
+
+---
+
+#### FAH
+
+<sub>Fandango</sub>
+
+??? question "Description - [Click to show/hide]"
+
+    {! include-markdown "../../includes/cf-descriptions/fah.md" !}
+
+??? example "JSON - [Click to show/hide]"
+
+    ```json
+    [[% filter indent(width=4) %]][[% include 'json/radarr/cf/fah.json' %]][[% endfilter %]]
     ```
 
 <sub><sup>[TOP](#index)</sup></sub>
@@ -2739,22 +2776,6 @@ We've made 3 guides related to this.
 
     ```json
     [[% filter indent(width=4) %]][[% include 'json/radarr/cf/not-german-japanese-korean-chinese-or-english.json' %]][[% endfilter %]]
-    ```
-
-<sub><sup>[TOP](#index)</sup></sub>
-
----
-
-### Wrong Language
-
-??? question "Description - [Click to show/hide]"
-
-    {! include-markdown "../../includes/cf-descriptions/wrong-language.md" !}
-
-??? example "JSON - [Click to show/hide]"
-
-    ```json
-    [[% filter indent(width=4) %]][[% include 'json/radarr/cf/wrong-language.json' %]][[% endfilter %]]
     ```
 
 <sub><sup>[TOP](#index)</sup></sub>
